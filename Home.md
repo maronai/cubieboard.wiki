@@ -1,3 +1,6 @@
+<h1>Installing CubieBoard and CubieTruck</h1>
+Below you can find a description how I installed my CubieBoards and CubieTruck.
+
 <h2>Installing the NAND image</h2>
 As a first step I downloaded <a title="Cubieez image" href="http://dl.cubieboard.org/model/cubietruck/Image/Cubieez/cubieez-hdmi/" target="_blank">Cubieez </a>NAND image for CubieTruck from cubieboard.org.
 
