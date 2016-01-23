@@ -17,3 +17,7 @@ dpkg-reconfigure exim4-config
 * Keep number of DNS-queries minimal (Dial-on-Demand)? No
 * Delivery method for local mail: \<choose the one you prefer\>
 * Split configuration file into small files? Yes (you need to edit one of the files next)
+
+Edit /etc/exim4/passwd.client and add your account details:
+<pre>mail.example.com:\<email address\>:\<password\>
+</pre>
