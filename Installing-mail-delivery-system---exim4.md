@@ -18,6 +18,19 @@ dpkg-reconfigure exim4-config
 * Delivery method for local mail: \<choose the one you prefer\>
 * Split configuration file into small files? Yes (you need to edit one of the files next)
 
-Edit /etc/exim4/passwd.client and add your account details:
-<pre>mail.example.com:<email address>:<password>
+Edit <code>/etc/exim4/passwd.client</code> and add your account details:
+<pre>mail.example.com:email address:password
+</pre>
+
+Restart exim with the followings:
+
+<pre>update-exim4.conf
+/etc/init.d/exim4 restart
+</pre>
+
+
+For testing just simply echo something and pipe in a mail and check what happens in the logs:
+
+<pre>echo "test" | mail youremail@address.com
+tail -f /var/log/exim4/mainlog
 </pre>
