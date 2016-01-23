@@ -1,4 +1,4 @@
-To have a mail delivery system exim4 can be installed and configured as smarthost. I used this description on <a href="http://askubuntu.com/questions/167043/how-do-i-configure-exim4-to-send-mail-through-a-password-protected-ssl-smtp-mail">stackoverflow</a>.
+To have a mail delivery system exim4 can be installed and configured as smarthost. I used this description on <a target="_blank" href="http://askubuntu.com/questions/167043/how-do-i-configure-exim4-to-send-mail-through-a-password-protected-ssl-smtp-mail">stackoverflow</a>.
 
 <pre>
 apt-get install exim4
