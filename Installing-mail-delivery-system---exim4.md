@@ -19,5 +19,5 @@ dpkg-reconfigure exim4-config
 * Split configuration file into small files? Yes (you need to edit one of the files next)
 
 Edit /etc/exim4/passwd.client and add your account details:
-<pre>mail.example.com:\<email address\>:\<password\>
+<pre>mail.example.com:<email address>:<password>
 </pre>
