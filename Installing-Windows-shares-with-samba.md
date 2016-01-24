@@ -10,7 +10,7 @@ chgrp sambashare /mnt/2/storage
 chmod g+w /mnt/2/sambashare
 </pre>
 
-After this the <code>/etc/samba/smb.conf</code> needs to be set up properly, you can find an example in the system folder of this repository. Don't forget to restart the server:
+After this the <code>/etc/samba/smb.conf</code> needs to be set up properly, you can find an example in the system folder of this repository. A more detailed description is available <a target="_blank" href="https://www.samba.org/samba/docs/using_samba/appa.html">here</a>. Don't forget to restart the server:
 
 <pre>
 /etc/init.d/samba restart
