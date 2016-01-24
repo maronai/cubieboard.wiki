@@ -1,10 +1,10 @@
-I did the followings to install samba. First I created a linux partition on <code>/dev/sda2</code> with <code>fdisk</code>, set up storage folder after formatting the partition, installed samba and set proper permissions.
+I did the followings to install samba. First I installed samba, created a linux partition on <code>/dev/sda2</code> with <code>fdisk</code>, set up storage folder after formatting the partition and set proper permissions for the folder.
 
 <pre>
+apt-get install samba
 mkfs.ext4 /dev/sda2
 mount /mnt/2
 mkdir /mnt/2/storage
-apt-get install samba
 chgrp sambashare /mnt/2/storage
 chmod g+w /mnt/2/sambashare
 smbpasswd -a myuser
