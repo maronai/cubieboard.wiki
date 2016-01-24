@@ -9,4 +9,39 @@ smbpasswd -a myuser
 
 After this the config file has to be fixed, you can find an example in the system folder of this repository.
 
-I also edited <code>/etc/groups</code> and added myuser to the sambashare group.
+I also edited <code>/etc/groups</code> and added <code>myuser</code> to the <code>sambashare</code> group.
+
+Testing samba:
+<pre>apt-get install smbclient
+smbclient -L myserver -U myuser</pre>
+
+I got a problem with one of my users and whatever I did I got the following error: <code>session setup failed: NT_STATUS_LOGON_FAILURE</code>. In the logfile I found the followings:
+<pre>
+[2016/01/24 18:35:47.705089,  0] ../source3/smbd/smbXsrv_session.c:1265(smbXsrv_session_update)
+  smbXsrv_session_update: global_id (0xff9bee98) store failed - NT_STATUS_INVALID_PARAMETER
+[2016/01/24 18:35:47.705611,  0] ../source3/smbd/sesssetup.c:374(reply_sesssetup_and_X_spnego)
+  smb1: Failed to update session for vuid=17145 - NT_STATUS_INVALID_PARAMETER
+</pre>
+
+I ended up using a different username, as nothing else helped to fix the problem.
+
+If everything is fine <code>smbclient -L myserver -U myuser</code> should produce something similar to the following output:
+<pre>
+Domain=[ETERNAL] OS=[Unix] Server=[Samba 4.1.17-Debian]
+
+        Sharename       Type      Comment
+        ---------       ----      -------
+        IPC$            IPC       IPC Service (Samba 4.1.17-Debian)
+        Storage         Disk      Storage place
+Domain=[ETERNAL] OS=[Unix] Server=[Samba 4.1.17-Debian]
+
+        Server               Comment
+        ---------            -------
+        CUBIETRUCK           Samba 4.1.17-Debian
+
+        Workgroup            Master
+        ---------            -------
+        ETERNAL              CUBIETRUCK
+</pre>
+
+If you want to check what users are in the smbpasswd database you can run <code>pdbedit -L -v</code>.
