@@ -1,1 +1,1 @@
-Welcome to the cubieboard wiki!
+On this wiki I collected how I installed and configured my cubieboards. I hope it helps you. Enjoy :)
