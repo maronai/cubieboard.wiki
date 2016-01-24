@@ -1,7 +1,10 @@
-I did the followings to install samba.
+I did the followings to install samba. First I created a linux partition on <code>/dev/sda2</code> with <code>fdisk</code>, set up storage folder after formatting the partition, installed samba and set proper permissions.
 
-<pre>apt-get install samba
+<pre>
+mkfs.ext4 /dev/sda2
+mount /mnt/2
 mkdir /mnt/2/storage
+apt-get install samba
 chgrp sambashare /mnt/2/storage
 chmod g+w /mnt/2/sambashare
 smbpasswd -a myuser
@@ -9,7 +12,7 @@ smbpasswd -a myuser
 
 After this the config file has to be fixed, you can find an example in the system folder of this repository.
 
-I also edited <code>/etc/groups</code> and added <code>myuser</code> to the <code>sambashare</code> group.
+I also edited <code>/etc/group</code> and added <code>myuser</code> to the <code>sambashare</code> group.
 
 Testing samba:
 <pre>apt-get install smbclient
