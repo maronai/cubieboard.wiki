@@ -1,22 +1,28 @@
-I did the followings to install samba. First I installed samba, created a linux partition on <code>/dev/sda2</code> with <code>fdisk</code>, set up storage folder after formatting the partition and set proper permissions for the folder. Samba requires some settings in the <code>fstab</code> for the partition it uses. You can find an example <code>fstab</code> in the repo.
+I did the followings to install samba. First I installed samba and added the first user with <code>smbpasswd</code>, created a linux partition on <code>/dev/sda2</code> with <code>fdisk</code>, set up <code>storage</code> folder after formatting the partition and set proper permissions for the folder. Samba requires some settings in the <code>fstab</code> for the partition it uses. You can find an example <code>fstab</code> in the repo.
 
 <pre>
 apt-get install samba
+smbpasswd -a myuser
 mkfs.ext4 /dev/sda2
 mount /mnt/2
 mkdir /mnt/2/storage
 chgrp sambashare /mnt/2/storage
 chmod g+w /mnt/2/sambashare
-smbpasswd -a myuser
 </pre>
 
-After this the config file has to be fixed, you can find an example in the system folder of this repository.
+After this the <code>/etc/samba/smb.conf</code> needs to be set up properly, you can find an example in the system folder of this repository. Don't forget to restart the server:
+
+<pre>
+/etc/init.d/samba restart
+</pre>
 
 I also edited <code>/etc/group</code> and added <code>myuser</code> to the <code>sambashare</code> group.
 
 Testing samba:
-<pre>apt-get install smbclient
-smbclient -L myserver -U myuser</pre>
+<pre>
+apt-get install smbclient
+smbclient -L myserver -U myuser
+</pre>
 
 I got a problem with one of my users and whatever I did I got the following error: <code>session setup failed: NT_STATUS_LOGON_FAILURE</code>. In the logfile I found the followings:
 <pre>
