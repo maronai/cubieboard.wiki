@@ -55,7 +55,13 @@ Compile kernel, dtbs and modules and install modules
 make zImage dtbs modules modules_install
 </pre>
 
-It complained about missing bc, so I installed it and re-run make:
+It complained about missing bc, with an error message similar to this:
+<pre>
+/bin/sh: 1: bc: not found
+make[2]: *** [kernel/timeconst.h]
+</pre>
+
+So I installed bc and re-run make:
 <pre>
 apt-get install bc
 make zImage dtbs modules modules_install
