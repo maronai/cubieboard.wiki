@@ -19,7 +19,8 @@ make
 Download latest mainline kernel, configure it, play with menuconfig if you want::
 <pre>
 cd /usr/src
-git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.6.tar.xz
+tar xzf linux-4.6.tar.xz
 cd linux-4.6
 make ARCH=arm sunxi_defconfig
 make menuconfig
