@@ -27,6 +27,5 @@ make menuconfig
 
 Compile kernel, dtsd and modules and install modules
 <pre>
-make zImage dtsd modules
-make modules_install
+make zImage dtsd modules modules_install
 </pre>
