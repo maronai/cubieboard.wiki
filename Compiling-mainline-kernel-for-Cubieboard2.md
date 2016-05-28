@@ -20,7 +20,8 @@ Download latest mainline kernel, configure it, play with menuconfig if you want:
 <pre>
 cd /usr/src
 wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.6.tar.xz
-tar xzf linux-4.6.tar.xz
+xz -d linux-4.6.tar.xz
+tar xf linux-4.6.tar
 cd linux-4.6
 make ARCH=arm sunxi_defconfig
 make menuconfig
