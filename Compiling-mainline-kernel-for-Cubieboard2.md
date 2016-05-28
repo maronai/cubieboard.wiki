@@ -1,6 +1,6 @@
 This description is based on the [Sunxi Mainline Kernel Howto](https://linux-sunxi.org/Mainline_Kernel_Howto).
 
-# Compiling u-boot
+## Compiling u-boot
 
 First of all let's install dtc (devicd tree compiler), that is needed for u-boot and clone the u-boot repository.
 <pre>apt-get install device-tree-compiler
@@ -14,3 +14,10 @@ Configure compilation for our board and make the target:
 make Cubieboard2_defconfig
 make
 </pre> 
+
+## Compiling the latest kernel
+Download latest mainline kernel
+<pre>
+cd /usr/src
+git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+</pre>
