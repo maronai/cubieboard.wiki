@@ -54,3 +54,9 @@ Compile kernel, dtbs and modules and install modules
 <pre>
 make zImage dtbs modules modules_install
 </pre>
+
+It complained about missing bc, so I installed it and re-run make:
+<pre>
+apt-get install bc
+make zImage dtbs modules modules_install
+</pre>
