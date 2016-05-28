@@ -16,13 +16,17 @@ make
 </pre> 
 
 ## Compiling the latest kernel
-Download latest mainline kernel, play with menuconfig, compile kernel, dtsd and modules and install modules:
+Download latest mainline kernel, configure it, play with menuconfig if you want::
 <pre>
 cd /usr/src
 git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 cd linux-4.6
+make ARCH=arm sunxi_defconfig
 make menuconfig
+</pre>
+
+Compile kernel, dtsd and modules and install modules
+<pre>
 make zImage dtsd modules
 make modules_install
 </pre>
-
