@@ -16,8 +16,13 @@ make
 </pre> 
 
 ## Compiling the latest kernel
-Download latest mainline kernel
+Download latest mainline kernel, play with menuconfig, compile kernel, dtsd and modules and install modules:
 <pre>
 cd /usr/src
 git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+cd linux-4.6
+make menuconfig
+make zImage dtsd modules
+make modules_install
 </pre>
+
