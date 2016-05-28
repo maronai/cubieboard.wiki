@@ -27,7 +27,7 @@ make ARCH=arm sunxi_defconfig
 make menuconfig
 </pre>
 
-Compile kernel, dtsd and modules and install modules
+Compile kernel, dtbs and modules and install modules
 <pre>
-make zImage dtsd modules modules_install
+make zImage dtbs modules modules_install
 </pre>
