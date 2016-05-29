@@ -1,4 +1,4 @@
-This description is based on the [Sunxi Mainline Kernel Howto](https://linux-sunxi.org/Mainline_Kernel_Howto).
+This description is based on the [Sunxi Mainline Kernel Howto](https://linux-sunxi.org/Mainline_Kernel_Howto) Another good source of information is [How to build the mainline kernel](http://www.cubieforums.com/index.php/topic,2841.msg18806.html?PHPSESSID=94i3ilgu1js759nqve3ae1hc02#msg18806).
 
 ## Compiling u-boot
 
