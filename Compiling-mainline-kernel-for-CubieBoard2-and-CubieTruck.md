@@ -147,12 +147,12 @@ cp /usr/src/u-boot/arch/arm/dts/sun7i-a20-cubieboard2.dtb /mnt/sd1
 
 ### Creating boot.scr
 
-Boot.scr is made from boot.cmd, so first lets create the file boot.cmd on the boot partition with the followings:
+Boot.scr is made from boot.cmd, so first lets create the file boot.cmd on the boot partition with the followings. In case you want to use the SD Card's second partition as root, then use root=/dev/mmcblk0p2 instead of root=/dev/sda1:
 
 <pre>
 fatload mmc 0 0x46000000 zImage
 fatload mmc 0 0x49000000 sun7i-a20-cubieboard2.dtb
-setenv bootargs console=ttyS0,115200 earlyprintk root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
+setenv bootargs console=ttyS0,115200 earlyprintk root=/dev/sda1 rootwait panic=10 ${extra}
 bootz 0x46000000 - 0x49000000
 </pre>
 
