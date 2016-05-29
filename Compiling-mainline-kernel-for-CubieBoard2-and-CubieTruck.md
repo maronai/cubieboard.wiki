@@ -161,11 +161,12 @@ Earlyprintk is for debugging purposes, if everything goes fine you can leave it 
 Creating the boot.scr:
 <pre>
 mkimage -C none -A arm -T script -d boot.cmd boot.scr
-</pre
+</pre>
 
 ## Final steps
 
 So if everything went fine, then you should have the followings in your boot partition:
+
 <pre>
 root@cubietruck:/usr/src# dir /mnt/sd1
 total 6386
