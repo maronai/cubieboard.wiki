@@ -67,7 +67,7 @@ apt-get install bc
 make zImage dtbs modules modules_install
 </pre>
 
-## Creating bootable SDCard
+## Creating bootable SD card
 
 This description is based on [Sunxi Bootable SD Card](https://linux-sunxi.org/Bootable_SD_card) description.
 
@@ -97,7 +97,7 @@ major minor  #blocks  name
 
 My SDCard is mmcblk0 and has 2 partiotions mmcblk0p1 and mmcblk0p2.
 
-### Cleaning the SDCard
+### Cleaning the SD card
 
 If you wish to clear the card with keeping the partition table use this command:
 <pre>
@@ -147,8 +147,9 @@ cp /usr/src/u-boot/arch/arm/dts/sun7i-a20-cubieboard2.dtb /mnt/sd1
 
 ### Creating boot.scr
 
-Boot.scr is made from boot.cmd, so first lets create the file boot.cmd on the boot partition with the followings. In case you want to use the SD Card's second partition as root, then use root=/dev/mmcblk0p2 instead of root=/dev/sda1:
+Boot.scr is made from boot.cmd, so first lets create the file boot.cmd on the boot partition with the followings. In case you want to use the SD Card's second partition as root, then use root=/dev/mmcblk0p2 instead of root=/dev/sda1. In case of CubieBoard2 you should replace sun7i-a20-cubietruck.dtb with sun7i-a20-cubieboard2.dtb.
 
+For me both settings were working with my CubieTruck:
 
 <pre>
 setenv bootargs console=ttyS0,115200 earlyprintk root=/dev/sda1 rootwait panic=10
@@ -159,7 +160,7 @@ bootz 0x42000000 - 0x43000000
 
 <pre>
 fatload mmc 0 0x46000000 zImage
-fatload mmc 0 0x49000000 sun7i-a20-cubieboard2.dtb
+fatload mmc 0 0x49000000 sun7i-a20-cubietruck.dtb
 setenv bootargs console=ttyS0,115200  root=/dev/sda1 rootwait panic=10 ${extra}
 bootz 0x46000000 - 0x49000000
 </pre>
