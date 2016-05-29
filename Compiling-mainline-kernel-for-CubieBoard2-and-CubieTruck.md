@@ -122,7 +122,7 @@ dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1024 seek=8
 Partition the card with a 16MB boot partition starting at 1MB, and the rest as root partition
 <pre>
 blockdev --rereadpt /dev/mmcblk0
-cat "<<EOT | sfdisk /dev/mmcblk0"
+cat &lt;&lt;EOT | sfdisk /dev/mmcblk0"
 1M,16M,c
 ,,L
 EOT
