@@ -162,3 +162,19 @@ Creating the boot.scr:
 <pre>
 mkimage -C none -A arm -T script -d boot.cmd boot.scr
 </pre
+
+## Final steps
+
+So if everything went fine, then you should have the followings in your boot partition:
+<pre>
+root@cubietruck:/usr/src# dir /mnt/sd1
+total 6386
+drwxr-xr-x 2 root root   16384 Jan  1  1970 .
+drwxr-xr-x 8 root root    4096 Dec 25 10:51 ..
+-rwxr-xr-x 1 root root     208 May 29 08:57 boot.cmd
+-rwxr-xr-x 1 root root     280 May 29 08:57 boot.scr
+-rwxr-xr-x 1 root root   30801 May 29 08:44 sun7i-a20-cubietruck.dtb
+-rwxr-xr-x 1 root root 6480992 May 28 12:13 zImage
+</pre>
+
+And now try to boot from your SD Card, good luck :)
