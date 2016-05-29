@@ -97,10 +97,42 @@ major minor  #blocks  name
 
 My SDCard is mmcblk0 and has 2 partiotions mmcblk0p1 and mmcblk0p2.
 
-### Installing u-boot
+### Cleaning the SDCard
+
+If you wish to clear the card with keeping the partition table use this command:
+<pre>
+dd if=/dev/zero of=/dev/mmcblk0 bs=1k count=1023 seek=1
+</pre>
+
+In case you want to erase the whole card including the partition table use this one:
+<pre>
+dd if=/dev/zero of=/dev/mmcblk0 bs=1M count=1
+</pre>
+
+### Installing bootloader (u-boot)
+
+This command will write the previously compiled u-boot-sunxi-with-spl.bin to the SD Card.
 
 <pre>
-dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/sdX bs=1024 seek=8
+dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1024 seek=8
+</pre>
+
+### Partitioning
+
+Partition the card with a 16MB boot partition starting at 1MB, and the rest as root partition
+<pre>
+blockdev --rereadpt /dev/mmcblk0
+cat <<EOT | sfdisk /dev/mmcblk0
+1M,16M,c
+,,L
+EOT
+</pre>
+
+Formatting the card:
+<pre>
+mkfs.vfat /dev/mmcblk0p1
+mkfs.ext4 /dev/mmcblk0p2
+cardroot=/dev/mmcblk0p2
 </pre>
 
 ### Creating boot.scr
