@@ -109,14 +109,6 @@ In case you want to erase the whole card including the partition table use this 
 dd if=/dev/zero of=/dev/mmcblk0 bs=1M count=1
 </pre>
 
-### Installing bootloader (u-boot)
-
-This command will write the previously compiled u-boot-sunxi-with-spl.bin to the SD Card.
-
-<pre>
-dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1024 seek=8
-</pre>
-
 ### Partitioning
 
 Partition the card with a 16MB boot partition starting at 1MB, and the rest as root partition
@@ -135,8 +127,36 @@ mkfs.ext4 /dev/mmcblk0p2
 cardroot=/dev/mmcblk0p2
 </pre>
 
+### Installing bootloader (u-boot)
+
+This command will write the previously compiled u-boot-sunxi-with-spl.bin to the SD Card.
+
+<pre>
+dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1024 seek=8
+</pre>
+
+### Copying zImage and cubieboard.dtb to the boot partition
+
+We need to copy both the kernel and the dtb files to the boot partition (in case of cubietruck please copy sun7i-a20-cubietruck.dtb instead):
+
+<pre>
+mount /dev/mmcblk0p1 /mnt/sd1
+cp /usr/src/linux-4.6/arch/arm/boot/zImage /mnt/sd1
+cp /usr/src/u-boot/arch/arm/dts/sun7i-a20-cubieboard2.dtb /mnt/sd1
+</pre>
+
 ### Creating boot.scr
 
+Boot.scr is made from boot.cmd, so first lets create the file boot.cmd on the boot partition with the followings:
+
+<pre>
+fatload mmc 0 0x46000000 zImage
+fatload mmc 0 0x49000000 sun7i-a20-cubieboard2.dtb
+setenv bootargs console=ttyS0,115200 earlyprintk root=/dev/mmcblk0p2 rootwait panic=10 ${ex
+bootz 0x46000000 - 0x49000000
+</pre>
+
+Creating the boot.scr:
 <pre>
 mkimage -C none -A arm -T script -d boot.cmd boot.scr
 </pre
