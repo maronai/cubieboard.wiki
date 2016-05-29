@@ -8,7 +8,9 @@ Unpacking the kernel source:
 <pre>cd /usr/src
 7z x linux-source-3.4.79-sun7i.tar.7z
 tar xf linux-source-3.4.79-sun7i.tar</pre>
-To configure the kernel we can run make menuconfig in the kernel source folder. First let's copy the current system's config file to the kernel source folder. If ncurses-devel is missing, we have to install it:
+
+To configure the kernel we can run make menuconfig in the kernel source folder. First let's copy the current system's config file to the kernel source folder. Menuconfig needs ncurses-devel, so we have to install it:
+
 <pre>apt-get install libncurses5-dev
 cp /boot/config-3.4.79-sun7i /usr/src/linux-source-3.4.79-sun7i
 cd /usr/src/linux-source-3.4.79-sun7i
