@@ -66,3 +66,45 @@ So I installed bc and re-run make:
 apt-get install bc
 make zImage dtbs modules modules_install
 </pre>
+
+## Creating bootable SDCard
+
+This description is based on [Sunxi Bootable SD Card](https://linux-sunxi.org/Bootable_SD_card) description.
+
+Insert SD card in the system. To see what partitions are available:
+<pre>
+cat /proc/partitions
+</pre>
+
+My system looks followings:
+<pre>
+root@cubietruck:/usr/src# cat /proc/partitions
+major minor  #blocks  name
+
+  93        0    7520256 nand
+  93        1      65536 nanda
+  93        2    7340032 nandb
+  93        3      98304 nandc
+   8        0  976762584 sda
+   8        1   20971520 sda1
+   8        2  955790040 sda2
+ 179        0   15622144 mmcblk0
+ 179        1      16384 mmcblk0p1
+ 179        2   15604736 mmcblk0p2
+   8       16 1953512448 sdb
+   8       17 1953511424 sdb1
+</pre>
+
+My SDCard is mmcblk0 and has 2 partiotions mmcblk0p1 and mmcblk0p2.
+
+### Installing u-boot
+
+<pre>
+dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/sdX bs=1024 seek=8
+</pre>
+
+### Creating boot.scr
+
+<pre>
+mkimage -C none -A arm -T script -d boot.cmd boot.scr
+</pre
