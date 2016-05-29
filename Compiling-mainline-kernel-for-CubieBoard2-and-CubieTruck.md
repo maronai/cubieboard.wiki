@@ -174,7 +174,7 @@ mkimage -C none -A arm -T script -d boot.cmd boot.scr
 
 ## Creating rootfs
 
-TBD
+TBD based on [Sunxi manual for bootable SD card](https://linux-sunxi.org/Bootable_SD_card#Rootfs)
 
 ## Final steps
 
