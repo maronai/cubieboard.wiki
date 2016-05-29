@@ -135,9 +135,9 @@ This command will write the previously compiled u-boot-sunxi-with-spl.bin to the
 dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1024 seek=8
 </pre>
 
-### Copying zImage and cubieboard.dtb to the boot partition
+### Copying kernel to the boot partition
 
-We need to copy both the kernel and the dtb files to the boot partition (in case of cubietruck please copy sun7i-a20-cubietruck.dtb instead):
+We need to copy both the kernel and the dtb file to the boot partition (in case of cubietruck please copy sun7i-a20-cubietruck.dtb instead):
 
 <pre>
 mount /dev/mmcblk0p1 /mnt/sd1
@@ -162,6 +162,10 @@ Creating the boot.scr:
 <pre>
 mkimage -C none -A arm -T script -d boot.cmd boot.scr
 </pre>
+
+## Creating rootfs
+
+TBD
 
 ## Final steps
 
