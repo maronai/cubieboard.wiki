@@ -152,9 +152,11 @@ Boot.scr is made from boot.cmd, so first lets create the file boot.cmd on the bo
 <pre>
 fatload mmc 0 0x46000000 zImage
 fatload mmc 0 0x49000000 sun7i-a20-cubieboard2.dtb
-setenv bootargs console=ttyS0,115200 earlyprintk root=/dev/mmcblk0p2 rootwait panic=10 ${ex
+setenv bootargs console=ttyS0,115200 earlyprintk root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
 bootz 0x46000000 - 0x49000000
 </pre>
+
+Earlyprintk is for debugging purposes, if everything goes fine you can leave it out from boot.cmd.
 
 Creating the boot.scr:
 <pre>
