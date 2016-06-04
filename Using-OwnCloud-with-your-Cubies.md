@@ -1,8 +1,9 @@
 ## Installing OwnCloud
 
-To install OwnCloud just simply use apt-get:
+First you need to install mysql, apache and owncloud with apt-get:
 <pre>
 apt-get install mysql-server
+apt-get install apache2
 apt-get install owncloud
 </pre>
 
