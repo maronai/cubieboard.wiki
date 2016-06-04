@@ -9,7 +9,7 @@ apt-get install owncloud
 
 After installation connect to your installation with a browser (e.g., http://10.1.1.20/owncloud/) and create your admin user. Check [OwnCloud installation](https://doc.owncloud.org/server/9.0/admin_manual/installation/source_installation.html) for details.
 
-Based on the manual I tun the following commands too:
+Based on the manual I tun the following commands too (for me only headers were not set):
 <pre>
 a2enmod rewrite
 a2enmod headers
