@@ -17,6 +17,7 @@ a2enmod env
 a2enmod dir
 a2enmod mime
 service apache2 restart
+</pre>
 
 To enable ssl run the followings:
 <pre>
