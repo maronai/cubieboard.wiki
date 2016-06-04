@@ -17,5 +17,8 @@ a2enmod env
 a2enmod dir
 a2enmod mime
 service apache2 restart
+a2enmod ssl
+a2ensite default-ssl
+service apache2 reload
 </pre>
 
