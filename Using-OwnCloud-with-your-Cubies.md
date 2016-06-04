@@ -25,3 +25,4 @@ a2ensite default-ssl
 service apache2 reload
 </pre>
 
+Now reload the admin page with https in your browser, e.g., https://10.1.1.20/owncloud/index.php/settings/admin#. Set the upload file size limit to 2GB if you wish in the File handling section and turn-on Enforce HTTPS in the security section.
