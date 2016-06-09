@@ -132,7 +132,6 @@ Formatting the card:
 <pre>
 mkfs.vfat /dev/mmcblk0p1
 mkfs.ext4 /dev/mmcblk0p2
-cardroot=/dev/mmcblk0p2
 </pre>
 
 ### Installing bootloader (u-boot)
