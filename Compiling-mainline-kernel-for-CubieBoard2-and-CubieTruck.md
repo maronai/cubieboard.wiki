@@ -149,7 +149,7 @@ We need to copy both the kernel and the dtb file to the boot partition (in case 
 <pre>
 mount /dev/mmcblk0p1 /mnt/sd1
 cp /usr/src/linux-4.6/arch/arm/boot/zImage /mnt/sd1
-cp /usr/src/u-boot/arch/arm/dts/sun7i-a20-cubieboard2.dtb /mnt/sd1
+cp /usr/src/linux-4.6/arch/arm/boot/dts/sun7i-a20-cubieboard2.dtb /mnt/sd1
 </pre>
 
 ### Creating boot.scr
