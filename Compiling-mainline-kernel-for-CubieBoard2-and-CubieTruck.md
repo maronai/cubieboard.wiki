@@ -113,6 +113,12 @@ dd if=/dev/zero of=/dev/mmcblk0 bs=1M count=1
 
 Partition the card with a 16MB boot partition starting at 1MB, and the rest as root partition
 <pre>
+sfdisk -R /dev/mmcblk0
+cat &lt;&lt;EOT | sfdisk --in-order -L -uM /dev/mmcblk0
+1,16,c
+,,L
+EOT
+
 blockdev --rereadpt /dev/mmcblk0
 cat &lt;&lt;EOT | sfdisk /dev/mmcblk0
 1M,16M,c
