@@ -118,10 +118,12 @@ cat &lt;&lt;EOT | sfdisk --in-order -L -uM /dev/mmcblk0
 1,16,c
 ,,L
 EOT
-
+</pre>
+Or other alternative for this:
+<pre>
 blockdev --rereadpt /dev/mmcblk0
 cat &lt;&lt;EOT | sfdisk /dev/mmcblk0
-1M,16M,c
+1,16,c
 ,,L
 EOT
 </pre>
