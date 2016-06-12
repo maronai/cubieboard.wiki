@@ -1,72 +1,5 @@
 This description is based on the [Sunxi Mainline Kernel Howto](https://linux-sunxi.org/Mainline_Kernel_Howto) Another good source of information is [How to build the mainline kernel](http://www.cubieforums.com/index.php/topic,2841.msg18806.html?PHPSESSID=94i3ilgu1js759nqve3ae1hc02#msg18806).
 
-## Compiling u-boot
-
-First of all let's install dtc (devicd tree compiler), that is needed for u-boot and clone the u-boot repository.
-<pre>apt-get install device-tree-compiler
-cd /usr/src
-git clone git://git.denx.de/u-boot.git
-cd u-boot
-</pre>
-
-Configure compilation for our board and make the target:
-<pre>
-make Cubieboard2_defconfig
-make
-</pre> 
-
-I tried the same for Cubietruck, but got an error:
-<pre>
-make Cubietruck_defconfig
-make
-<...>
-ld.bfd: u-boot-spl section `.rodata' will not fit in region `.sram'
-ld.bfd: region `.sram' overflowed by 1132 bytes
-scripts/Makefile.spl:254: recipe for target 'spl/u-boot-spl' failed
-make[1]: *** [spl/u-boot-spl] Error 1
-Makefile:1334: recipe for target 'spl/u-boot-spl' failed
-make: *** [spl/u-boot-spl] Error 2
-</pre>
-
-I donwloaded the latest released version of u-boot and surprise-surprise with that it worked:
-<pre>
-wget ftp://ftp.denx.de/pub/u-boot/u-boot-2016.05.tar.bz2
-bzip2 -d u-boot-2016.05.tar.bz2
-tar xf u-boot-2016.05.tar
-cd u-boot-2016.05
-make Cubietruck_defconfig
-make
-</pre>
-
-## Compiling the latest kernel
-Download latest mainline kernel, configure it, play with menuconfig if you want::
-<pre>
-cd /usr/src
-wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.6.tar.xz
-xz -d linux-4.6.tar.xz
-tar xf linux-4.6.tar
-cd linux-4.6
-make ARCH=arm sunxi_defconfig
-make menuconfig
-</pre>
-
-Compile kernel, dtbs and modules and install modules
-<pre>
-make zImage dtbs modules modules_install
-</pre>
-
-It complained about missing bc, with an error message similar to this:
-<pre>
-/bin/sh: 1: bc: not found
-make[2]: *** [kernel/timeconst.h]
-</pre>
-
-So I installed bc and re-run make:
-<pre>
-apt-get install bc
-make zImage dtbs modules modules_install
-</pre>
-
 ## Creating bootable SD card
 
 This description is based on [Sunxi Bootable SD Card](https://linux-sunxi.org/Bootable_SD_card) description.
@@ -134,9 +67,47 @@ mkfs.vfat /dev/mmcblk0p1
 mkfs.ext4 /dev/mmcblk0p2
 </pre>
 
+## Compiling u-boot
+
+First of all let's install dtc (devicd tree compiler), that is needed for u-boot and clone the u-boot repository.
+<pre>apt-get install device-tree-compiler
+cd /usr/src
+git clone git://git.denx.de/u-boot.git
+cd u-boot
+</pre>
+
+Configure compilation for our board and make the target:
+<pre>
+make Cubieboard2_defconfig
+make
+</pre> 
+
+I tried the same for Cubietruck, but got an error:
+<pre>
+make Cubietruck_defconfig
+make
+<...>
+ld.bfd: u-boot-spl section `.rodata' will not fit in region `.sram'
+ld.bfd: region `.sram' overflowed by 1132 bytes
+scripts/Makefile.spl:254: recipe for target 'spl/u-boot-spl' failed
+make[1]: *** [spl/u-boot-spl] Error 1
+Makefile:1334: recipe for target 'spl/u-boot-spl' failed
+make: *** [spl/u-boot-spl] Error 2
+</pre>
+
+I donwloaded the latest released version of u-boot and surprise-surprise with that it worked:
+<pre>
+wget ftp://ftp.denx.de/pub/u-boot/u-boot-2016.05.tar.bz2
+bzip2 -d u-boot-2016.05.tar.bz2
+tar xf u-boot-2016.05.tar
+cd u-boot-2016.05
+make Cubietruck_defconfig
+make
+</pre>
+
 ### Installing bootloader (u-boot)
 
-This command will write the previously compiled u-boot-sunxi-with-spl.bin to the SD Card.
+This command will write the previously compiled <i>u-boot-sunxi-with-spl.bin</i> to the SD Card. Please note that you will need different version of this for Cubietruck and Cubieboard2, so you need to compile u-boot for all boards separately.
 
 <pre>
 dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1024 seek=8
@@ -182,6 +153,35 @@ mkimage -C none -A arm -T script -d boot.cmd boot.scr
 ## Creating rootfs
 
 TBD based on [Sunxi manual for bootable SD card](https://linux-sunxi.org/Bootable_SD_card#Rootfs)
+
+## Compiling the latest kernel
+Download latest mainline kernel, configure it, play with menuconfig if you want::
+<pre>
+cd /usr/src
+wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.6.tar.xz
+xz -d linux-4.6.tar.xz
+tar xf linux-4.6.tar
+cd linux-4.6
+make ARCH=arm sunxi_defconfig
+make menuconfig
+</pre>
+
+Compile kernel, dtbs and modules and install modules
+<pre>
+make zImage dtbs modules modules_install
+</pre>
+
+It complained about missing bc, with an error message similar to this:
+<pre>
+/bin/sh: 1: bc: not found
+make[2]: *** [kernel/timeconst.h]
+</pre>
+
+So I installed bc and re-run make:
+<pre>
+apt-get install bc
+make zImage dtbs modules modules_install
+</pre>
 
 ## Final steps
 
