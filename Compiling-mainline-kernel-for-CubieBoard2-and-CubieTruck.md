@@ -113,16 +113,6 @@ This command will write the previously compiled <i>u-boot-sunxi-with-spl.bin</i>
 dd if=/usr/src/u-boot/u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1024 seek=8
 </pre>
 
-### Copying kernel to the boot partition
-
-We need to copy both the kernel and the dtb file to the boot partition (in case of cubietruck please copy sun7i-a20-cubietruck.dtb instead):
-
-<pre>
-mount /dev/mmcblk0p1 /mnt/sd1
-cp /usr/src/linux-4.6/arch/arm/boot/zImage /mnt/sd1
-cp /usr/src/linux-4.6/arch/arm/boot/dts/sun7i-a20-cubieboard2.dtb /mnt/sd1
-</pre>
-
 ### Creating boot.scr
 
 Boot.scr is made from boot.cmd, so first lets create the file boot.cmd on the boot partition with the followings. In case you want to use the SD Card's second partition as root, then use root=/dev/mmcblk0p2 instead of root=/dev/sda1. In case of CubieBoard2 you should replace sun7i-a20-cubietruck.dtb with sun7i-a20-cubieboard2.dtb.
@@ -150,18 +140,13 @@ Creating the boot.scr:
 mkimage -C none -A arm -T script -d boot.cmd boot.scr
 </pre>
 
-## Creating rootfs
-
-TBD based on [Sunxi manual for bootable SD card](https://linux-sunxi.org/Bootable_SD_card#Rootfs)
-
 ## Compiling the latest kernel
 Download latest mainline kernel, configure it, play with menuconfig if you want::
 <pre>
 cd /usr/src
 wget https://cdn.kernel.org/pub/linux/kernel/v4.x/linux-4.6.tar.xz
 xz -d linux-4.6.tar.xz
-tar xf linux-4.6.tar
-cd linux-4.6
+tar xf linux-4.6.tarcd linux-4.6
 make ARCH=arm sunxi_defconfig
 make menuconfig
 </pre>
@@ -183,7 +168,19 @@ apt-get install bc
 make zImage dtbs modules modules_install
 </pre>
 
+## Creating rootfs
+
+TBD based on [Sunxi manual for bootable SD card](https://linux-sunxi.org/Bootable_SD_card#Rootfs). I used the rootfs on my SATA HDD, so I just us SDCard for booting.
+
 ## Final steps
+
+We need to copy both the kernel and the dtb file to the boot partition (in case of cubietruck please copy sun7i-a20-cubietruck.dtb instead):
+
+<pre>
+mount /dev/mmcblk0p1 /mnt/sd1
+cp /usr/src/linux-4.6/arch/arm/boot/zImage /mnt/sd1
+cp /usr/src/linux-4.6/arch/arm/boot/dts/sun7i-a20-cubieboard2.dtb /mnt/sd1
+</pre>
 
 So if everything went fine, then you should have the followings in your boot partition:
 
