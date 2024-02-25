@@ -1,4 +1,4 @@
-To build the latest kernel for Cubiboard I did the followings.
+To build the latest kernel for Cubiboard I did the followings on a freshly installed Ubuntu Linux machine.
 
 Downloaded the kernel to /usr/src/ 
 
