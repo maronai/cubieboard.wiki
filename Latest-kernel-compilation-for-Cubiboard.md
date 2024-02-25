@@ -14,7 +14,7 @@ Tried to run menuconfig, but was complaining, so started to install the necessit
 
 And now you can configure the kernel with menuconfig:
 
-`make menuconfig`
+`make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- menuconfig`
 
 What I need for my setup are:
 - Mali graphics driver
