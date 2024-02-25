@@ -10,4 +10,10 @@ Extracting:
 
 Tried to run menuconfig, but was complaining, so started to install the necessities:
 
-`apt install make gcc gcc-aarch64-linux-gnu libncurses-dev -y`
+`apt install make gcc gcc-aarch64-linux-gnu libncurses-dev flex bison -y`
+
+And now you can configure the kernel with menuconfig:
+
+`make menuconfig`
+
+
