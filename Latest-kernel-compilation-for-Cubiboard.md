@@ -10,4 +10,4 @@ Extracting:
 
 Tried to run menuconfig, but was complaining, so started to install the necessities:
 
-`apt install make gcc  gcc-aarch64-linux-gnu`
+`apt install make gcc  gcc-aarch64-linux-gnu -y`
