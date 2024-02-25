@@ -16,4 +16,8 @@ And now you can configure the kernel with menuconfig:
 
 `make menuconfig`
 
+What I need for my setup are:
+- Mali graphics driver
+- NAND support
+- Dallas 1-wire support (added as fix part of the kernel instead of module)
 
