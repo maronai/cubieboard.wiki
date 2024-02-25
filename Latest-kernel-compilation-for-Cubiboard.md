@@ -1,0 +1,2 @@
+wget https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.7.6.tar.xz
+tar xf linux-6.7.6.tar.xz
